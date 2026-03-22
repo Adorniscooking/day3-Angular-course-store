@@ -1,0 +1,28 @@
+<div class="container my-5">
+  <h2 class="mb-4">Our Store</h2>
+  
+  <div *ngIf="loading" class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+    <div class="col text-center w-100 placeholder-wave">
+       <p>Loading products...</p>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="text-danger w-100 text-center">
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="!loading && !error" class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+    <div class="col" *ngFor="let product of products">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="p-3 text-center" style="height: 220px;">
+           <img [src]="product.image" class="card-img-top" [alt]="product.title" style="height:100%; object-fit:contain;">
+        </div>
+        <div class="card-body d-flex flex-column text-center border-top">
+          <h6 class="card-title text-truncate" [title]="product.title">{{ product.title }}</h6>
+          <p class="card-text text-muted mb-3 fs-5">${{ product.price | number:'1.2-2' }}</p>
+          <button class="btn btn-outline-dark mt-auto w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
